@@ -71,7 +71,7 @@ int main() {
 ### Otimização em Laços (Primalidade)
 Ao verificar se um número inteiro é primo, testar divisores até o próprio valor é custoso computacionalmente. A verificação deve ocorrer apenas enquanto $i \times i \le \text{num}$ (limite equivalente a $\sqrt{\text{num}}$). 
 
-Se a condição `num % i == 0` for verdadeira em qualquer passo, a divisão foi exata e o número não é primo. É mandatório incrementar o contador do laço a cada iteração (`num++` ou `i++`) para evitar loops infinitos.
+Se a condição `num % i == 0` for verdadeira em qualquer passo, a divisão foi exata e o número não é primo. Você precisa incrementar o contador do laço a cada iteração (`num++` ou `i++`) para evitar loops infinitos.
 
 ## 4. Manipulação Temporal e Gráficos BGI
 ### time.h
@@ -97,7 +97,7 @@ A biblioteca gráfica BGI foi desenvolvida originalmente pela Borland e é utili
 ### OpenGL como Máquina de Estados
 O OpenGL opera segundo o modelo de máquina de estados finitos. Uma instrução de configuração de cor (`glColor3f`) ou de material permanece ativa para todas as primitivas geométricas desenhadas posteriormente, até que uma nova instrução altere esse estado.
 
-Trocas frequentes de contexto e estado exigem grande esforço de processamento na GPU. A boa prática consiste em agrupar primitivas com as mesmas propriedades gráficas antes de solicitar a alteração de estado.
+Trocas frequentes de contexto e estado exigem grande esforço de processamento na GPU. O ideal é agrupar primitivas com as mesmas propriedades gráficas antes de solicitar a alteração de estado.
 
 ### Biblioteca GLUT
 A GLUT fornece abstrações para gerenciar janelas, laços de eventos e periféricos sem exigir comandos específicos de sistemas operacionais. Para rodar em ambiente Windows, o arquivo `glut32.dll` precisa estar disponível na pasta do executável ou nos diretórios do sistema (`System32` ou `SysWOW64`).

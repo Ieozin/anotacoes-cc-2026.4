@@ -52,7 +52,7 @@ A chamada `fork()` cria um novo processo-filho como cópia do processo-pai. A pa
 
 * **IPC (Comunicação entre Processos):** Como os processos são isolados e não compartilham variáveis globais automaticamente, trocar dados entre eles exige mecanismos explícitos de IPC, como **pipes** e **memória compartilhada**.
 
-* **Vantagens e desvantagens do `fork()`:** Facilita paralelização, reaproveita código e garante forte isolamento (se um filho travar, não derruba o resto). Em contrapartida, consome mais memória, duplica recursos, gera maior overhead e torna a comunicação entre processos mais complexa.
+* **Vantagens e desvantagens do `fork()`:** Facilita paralelização, reaproveita código e garante forte isolamento (se um filho travar, não derruba o resto). Por outro lado, consome mais memória, duplica recursos, gera maior overhead e torna a comunicação entre processos mais complexa.
 
 ### Servidor TCP com `fork()`
 
