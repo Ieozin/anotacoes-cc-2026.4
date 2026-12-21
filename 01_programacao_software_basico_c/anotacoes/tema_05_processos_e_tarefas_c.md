@@ -34,7 +34,7 @@ Cada processo ocupa quatro segmentos principais na memória:
 
 ### Estados do Processo e PCB
 
-Um processo transita por cinco estados: **Iniciado**, **Pronto**, **Executando**, **Esperando/Bloqueado** e **Terminado**. Quando um processo bloqueado termina de esperar uma operação de E/S, ele volta primeiro para o estado **Pronto** (aguardando a CPU), nunca direto para Executando.
+Um processo passa por cinco estados: **Iniciado**, **Pronto**, **Executando**, **Esperando/Bloqueado** e **Terminado**. Quando um processo bloqueado termina de esperar uma operação de E/S, ele volta primeiro para o estado **Pronto** (aguardando a CPU), nunca direto para Executando.
 
 O sistema operacional controla tudo usando o **PCB (Process Control Block)**, que reúne 10 informações essenciais: estado do processo, privilégios, ID do processo (PID), ponteiro para o processo-pai, contador de programa, registradores da CPU, informações de agendamento, gerenciamento de memória, informações contábeis e status de entrada e saída.
 
@@ -50,7 +50,7 @@ A chamada `fork()` cria um novo processo-filho como cópia do processo-pai. A pa
 
 * **Isolamento de memória e Copy-on-Write (CoW):** Pai e filho têm espaços de memória independentes. Mesmo usando a otimização Copy-on-Write (que só duplica uma página de memória física quando um deles tenta modificá-la), alterar uma variável global no filho **não** muda a variável no pai.
 
-* **IPC (Comunicação entre Processos):** Como os processos são isolados e não compartilham variáveis globais automaticamente, trocar dados entre eles exige mecanismos explícitos de IPC, como **pipes** e **memória compartilhada**.
+* **IPC (Comunicação entre Processos):** Como os processos são isolados e não compartilham variáveis globais automaticamente, trocar dados entre eles precisa de mecanismos de IPC, como **pipes** e **memória compartilhada**.
 
 * **Vantagens e desvantagens do `fork()`:** Facilita paralelização, reaproveita código e garante forte isolamento (se um filho travar, não derruba o resto). Por outro lado, consome mais memória, duplica recursos, gera maior overhead e torna a comunicação entre processos mais complexa.
 
@@ -124,7 +124,7 @@ O padrão **POSIX** (Portable Operating System Interface, especificação IEEE 1
 
 * **`pthread_join(id, NULL)`:** Faz o thread chamador (geralmente o `main`) esperar a finalização de um thread específico antes de continuar.
 
-* **Formas de encerrar um thread:** Retorno normal da função, chamada explícita a `pthread_exit()`, cancelamento externo com `pthread_cancel()`, encerramento do processo inteiro via `exit()`/`exec()`, ou término da função `main()` sem usar `pthread_join()` ou `pthread_exit()` (o que derruba todos os threads restantes).
+* **Formas de encerrar um thread:** Retorno normal da função, chamar `pthread_exit()`, cancelamento externo com `pthread_cancel()`, encerramento do processo inteiro via `exit()`/`exec()`, ou término da função `main()` sem usar `pthread_join()` ou `pthread_exit()` (o que derruba todos os threads restantes).
 
 * **Compilação no Linux (GCC):** Exige a flag `-pthread` (ex.: `gcc programa.c -o programa -pthread`).
 

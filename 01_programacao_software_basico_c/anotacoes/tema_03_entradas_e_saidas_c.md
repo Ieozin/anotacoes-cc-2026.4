@@ -65,7 +65,7 @@ Antes da padronização, um número inteiro ou uma função de arquivo funcionav
 
 1. **K&R C (1978):** Primeira especificação informal criada por Kernighan e Ritchie.
 2. **ANSI C / C89 (1989):** Criado pelo comitê ANSI X3J11. Padronizou a linguagem garantindo portabilidade, tipos claros (`int`, `float`, etc.), prototipagem estrita de funções e bibliotecas obrigatórias como a `<stdio.h>`.
-3. **ISO C / C90 (1990):** Homologação internacional idêntica ao padrão C89.
+3. **ISO C / C90 (1990):** Versão internacional idêntica ao padrão C89.
 4. **C99 (1999):** Modernizou a linguagem trazendo comentários de linha única com `//`, declaração de variáveis direto dentro do laço `for (int i = 0; ...)` e bibliotecas como `<stdint.h>` e `<stdbool.h>`.
 
 ### A Relação entre C, UNIX e POSIX
@@ -178,4 +178,4 @@ int main() {
 ## Pontos de Atenção
 
 > **Pegadinha de Prova:** Cuidado para não inverter as bibliotecas e os nomes em inglês: `getchar()` é do padrão ANSI C (`<stdio.h>`) e usa buffer com Enter, enquanto `getch()` é da `<conio.h>` e captura a tecla na hora sem buffer. Nos arquivos binários, lembre que `fread` significa leitura (read) e `fwrite` significa escrita (write), enquanto `fputc` e `fscanf` são exclusivos para arquivos de texto.
-> **Conceito Chave:** A eficiência do `fwrite` e `fread` em arquivos binários vem justamente do fato de gravarem os bytes direto da memória sem fazer conversão para texto ASCII. Além disso, o retorno dessas funções informa o número de itens processados (e não o número de bytes), sendo indispensável o uso do `sizeof()` no segundo parâmetro e do `rewind()` quando precisar atualizar um registro no início do arquivo.
+> **Conceito Chave:** A eficiência do `fwrite` e `fread` em arquivos binários vem justamente do fato de gravarem os bytes direto da memória sem fazer conversão para texto ASCII. Além disso, o retorno dessas funções informa o número de itens processados (e não o número de bytes). Também é preciso usar `sizeof()` no segundo parâmetro e `rewind()` quando for atualizar um registro no início do arquivo.

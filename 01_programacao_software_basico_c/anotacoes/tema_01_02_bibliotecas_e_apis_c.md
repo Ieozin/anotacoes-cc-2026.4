@@ -12,28 +12,28 @@
 O processo que transforma o código-fonte escrito em C em um binário executável passa por 4 etapas sequenciais:
 
 1. **Pré-processamento:** Lê todas as diretivas iniciadas por `#` (como `#include` e `#define`), remove os comentários do texto e expande o código-fonte bruto.
-2. **Compilação:** Traduz o código expandido para a linguagem assembly intermediária da arquitetura alvo.
+2. **Compilação:** Traduz o código expandido para a linguagem assembly da arquitetura do processador.
 3. **Montagem (Assembler):** Converte as instruções em assembly para código de máquina puro, gerando os arquivos objeto (`.obj` ou `.o`).
 4. **Link-edição (Linker):** Combina os arquivos objeto com as bibliotecas do sistema e dependências externas para gerar o executável final (`.exe` ou binário de sistema).
 
 ### Diferença entre #define e const
 | Recurso | Como funciona |
 |---|---|
-| `#define` | Substituição direta de texto realizada na fase de pré-processamento. Não aloca memória de variável nem realiza verificação de tipos. |
-| `const` | Declaração de variável com tipo fixo protegida em memória contra escrita, validada com rigor pelo compilador. |
+| `#define` | Substituição direta de texto realizada na fase de pré-processamento. Não cria variável na memória nem verifica o tipo do dado. |
+| `const` | Declaração de variável com tipo fixo protegida em memória contra escrita, checada pelo compilador. |
 
 ### Operador de Resto (%)
 O operador `%` retorna o resto da divisão inteira. Por exemplo, a operação $14 \pmod 4$ resulta em $2$.
-Esse operador exige que ambos os operandos sejam obrigatoriamente do tipo inteiro (`int`, `char`, `short`, `long`). O compilador rejeita expressões que utilizem variáveis decimais de ponto flutuante (`float` ou `double`).
+Esse operador só funciona com números inteiros (`int`, `char`, `short`, `long`). O compilador dá erro se você tentar usar números decimais (`float` ou `double`).
 
 ### Classes de Armazenamento
-- `auto`: Padrão para variáveis locais dentro de funções ou blocos; o espaço é descartado ao término do bloco.
+- `auto`: Padrão para variáveis locais dentro de funções ou blocos; ela deixa de existir quando o bloco termina.
 - `static`: Mantém o valor salvo entre chamadas consecutivas da mesma função e restringe a visibilidade da variável ou função ao arquivo local.
 - `extern`: Sinaliza ao compilador que a variável ou função foi definida em outro arquivo fonte do projeto.
 - `register`: Sugere ao compilador alocar a variável diretamente em um registrador livre da CPU para acelerar acessos repetitivos.
 
 ## 3. Ponteiros e Alocação Dinâmica de Memória
-Um ponteiro é uma variável cujo conteúdo é um endereço de memória física ou virtual. Quando usamos `p`, estamos referenciando o endereço armazenado; ao usar `*p`, fazemos a desreferenciação, acessando ou alterando o valor contido naquele endereço.
+Um ponteiro é uma variável cujo conteúdo é um endereço de memória física ou virtual. Quando usamos `p`, estamos referenciando o endereço armazenado; ao usar `*p`, acessamos ou alteramos o valor guardado naquele endereço (desreferenciação).
 
 A função `free()` só pode ser executada sobre ponteiros retornados por chamadas de alocação dinâmica (`malloc`, `calloc` ou `realloc`). Tentar liberar memória estática ou ponteiros não alocados corrompe a memória da aplicação.
 
@@ -69,7 +69,7 @@ int main() {
 ```
 
 ### Otimização em Laços (Primalidade)
-Ao verificar se um número inteiro é primo, testar divisores até o próprio valor é custoso computacionalmente. A verificação deve ocorrer apenas enquanto $i \times i \le \text{num}$ (limite equivalente a $\sqrt{\text{num}}$). 
+Ao verificar se um número inteiro é primo, testar todos os divisores até o próprio número gasta processamento à toa. Basta testar enquanto $i \times i \le \text{num}$ (limite equivalente a $\sqrt{\text{num}}$).
 
 Se a condição `num % i == 0` for verdadeira em qualquer passo, a divisão foi exata e o número não é primo. Você precisa incrementar o contador do laço a cada iteração (`num++` ou `i++`) para evitar loops infinitos.
 
@@ -86,52 +86,52 @@ Se a condição `num % i == 0` for verdadeira em qualquer passo, a divisão foi 
 - **Buffer de memória:** Vetor temporário alocado para que funções como `strftime` possam preencher sequências de caracteres formatadas com base na estrutura de tempo.
 
 ### Gráficos com graphics.h (BGI)
-A biblioteca gráfica BGI foi desenvolvida originalmente pela Borland e é utilizada para fins de aprendizado por permitir desenho direto na tela com comandos simples.
+A biblioteca gráfica BGI foi desenvolvida originalmente pela Borland e é usada para aprender gráficos porque permite desenhar direto na tela com comandos simples.
 
-- `initgraph` e `closegraph`: Inicializam o subsistema gráfico e liberam a memória ao fechar a janela.
+- `initgraph` e `closegraph`: Abrem o modo gráfico e liberam a memória ao fechar a janela.
 - `getmaxx` e `getmaxy`: Informam a resolução máxima horizontal e vertical da tela.
-- `cleardevice`: Limpa o quadro anterior. Sem a chamada periódica dessa rotina no laço de animação, os desenhos anteriores permanecem visíveis, gerando um efeito de borrão contínuo (ghosting).
-- **Geração de números pseudoaleatórios:** `srand(time(NULL))` inicializa a semente randômica com o relógio do sistema. A expressão `(rand() % 8 - 4)` gera números inteiros no intervalo de $[-4, 3]$, permitindo variações equilibradas de trajetória para a bola em jogos 2D.
+- `cleardevice`: Limpa o quadro anterior. Se você não chamar essa função a cada volta do laço de animação, os desenhos antigos ficam presos na tela e criam um efeito de rastro/borrão (ghosting).
+- **Geração de números pseudoaleatórios:** `srand(time(NULL))` inicializa a semente randômica com o relógio do sistema. A expressão `(rand() % 8 - 4)` gera números inteiros no intervalo de $[-4, 3]$, o que ajuda a variar bem a direção da bola em jogos 2D.
 
 ## 5. Gráficos 3D com OpenGL e GLUT
 ### OpenGL como Máquina de Estados
-O OpenGL opera segundo o modelo de máquina de estados finitos. Uma instrução de configuração de cor (`glColor3f`) ou de material permanece ativa para todas as primitivas geométricas desenhadas posteriormente, até que uma nova instrução altere esse estado.
+O OpenGL funciona como uma máquina de estados. Quando você configura uma cor (`glColor3f`) ou um material, essa configuração continua valendo para tudo o que for desenhado depois, até você mudar de novo.
 
 Trocas frequentes de contexto e estado exigem grande esforço de processamento na GPU. O ideal é agrupar primitivas com as mesmas propriedades gráficas antes de solicitar a alteração de estado.
 
 ### Biblioteca GLUT
-A GLUT fornece abstrações para gerenciar janelas, laços de eventos e periféricos sem exigir comandos específicos de sistemas operacionais. Para rodar em ambiente Windows, o arquivo `glut32.dll` precisa estar disponível na pasta do executável ou nos diretórios do sistema (`System32` ou `SysWOW64`).
+A GLUT facilita o controle de janelas, eventos e entrada de teclado/mouse sem você precisar escrever código diferente para cada sistema operacional. Para rodar em ambiente Windows, o arquivo `glut32.dll` precisa estar disponível na pasta do executável ou nos diretórios do sistema (`System32` ou `SysWOW64`).
 
 Funções centrais de controle:
 - `glutInit`: Inicializa os parâmetros de terminal da biblioteca.
 - `glutInitDisplayMode`: Configura canais de cor (RGB/RGBA), buffer de profundidade e buffer duplo.
 - `glutCreateWindow`: Cria a janela física de renderização.
-- `glutDisplayFunc`, `glutReshapeFunc`, `glutIdleFunc`: Registram funções de retorno (callbacks) para desenhar a cena, tratar redimensionamentos de tela e processar animações de fundo.
+- `glutDisplayFunc`, `glutReshapeFunc`, `glutIdleFunc`: Registram callbacks (funções chamadas automaticamente) para desenhar a cena, ajustar quando a janela muda de tamanho e rodar animações em segundo plano.
 - `glutMainLoop`: Transfere o controle da aplicação para o loop contínuo de processamento gráfico.
 
 ### Estruturas do Pipeline Gráfico 3D
 | Recurso | Função prática |
 |---|---|
-| Buffer Duplo (`GLUT_DOUBLE` e `glutSwapBuffers`) | Renderiza o novo quadro no buffer traseiro oculto e realiza a troca com o buffer frontal em um único passo, prevenindo cintilações (flickering). |
-| Z-Buffer (`GL_DEPTH_TEST`) | Executa o teste de profundidade descartando pixels que estejam ocultos por superfícies mais próximas da câmera. |
+| Buffer Duplo (`GLUT_DOUBLE` e `glutSwapBuffers`) | Renderiza o novo quadro no buffer traseiro oculto e troca tudo de uma vez com o buffer frontal, evitando que a tela fique piscando (flickering). |
+| Z-Buffer (`GL_DEPTH_TEST`) | Executa o teste de profundidade escondendo o que fica atrás de objetos mais próximos da câmera. |
 | Matrizes de Câmera | A matriz `GL_PROJECTION` configura projeções como `gluPerspective`; a matriz `GL_MODELVIEW` define a posição dos objetos e da câmera (`gluLookAt`). A instrução `glLoadIdentity()` deve ser chamada para restaurar a matriz identidade antes de aplicar novas transformações. |
 
 ## 6. Tratamento de Eventos e Lógica de Aplicações Interativas
 ### Interrupções vs. Eventos
-- **Interrupções:** São sinais emitidos diretamente pelo hardware que forçam o processador a interromper a rotina corrente para executar um tratador imediato de alta prioridade.
-- **Eventos:** Notificações enfileiradas pelo sistema operacional que são extraídas e despachadas sequencialmente pelo loop de mensagens da aplicação (como `GetMessage` e `DispatchMessage` no Windows).
+- **Interrupções:** São sinais emitidos diretamente pelo hardware que fazem o processador pausar o que está fazendo na hora para atender uma tarefa urgente.
+- **Eventos:** Avisos colocados em fila pelo sistema operacional que o loop da aplicação vai lendo e atendendo em ordem (como `GetMessage` e `DispatchMessage` no Windows).
 
 ### Callbacks de Entrada no GLUT
 - **Teclas alfanuméricas:** Mapeadas pela função `glutKeyboardFunc`, recebendo códigos da tabela ASCII convencional (caracteres de texto, espaço e Enter).
-- **Teclas especiais:** Mapeadas obrigatoriamente pela função `glutSpecialFunc`, sendo indispensável para capturar as setas de direção (`GLUT_KEY_UP`, `GLUT_KEY_DOWN`, etc.) e teclas de função (`F1` a `F12`).
-- **Dispositivo apontador (Mouse):**
+- **Teclas especiais:** Precisam usar a função `glutSpecialFunc`, que é a única que captura as setas de direção (`GLUT_KEY_UP`, `GLUT_KEY_DOWN`, etc.) e teclas de função (`F1` a `F12`).
+- **Mouse:**
   - `glutMouseFunc`: Trata cliques e solturas de botões.
   - `glutMotionFunc`: Rastreia o movimento enquanto algum botão está pressionado.
   - `glutPassiveMotionFunc`: Rastreia a movimentação livre do cursor sobre a janela.
 
 ### Temporizadores em Jogos (Telejogo / Pong)
-No framework GLUT, a atualização física de posições utiliza temporizadores registrados por `glutTimerFunc`. A velocidade aparente dos elementos na tela é inversamente proporcional ao intervalo em milissegundos configurado no temporizador: ao aumentar o tempo de espera do timer, a frequência de quadros cai e a velocidade da bola diminui.
+Na GLUT, a movimentação dos objetos usa timers registrados com `glutTimerFunc`. Quanto maior o tempo em milissegundos colocado no timer, menos vezes a tela atualiza e mais devagar a bola se mexe.
 
 ## Pontos de Atenção
-> **Pegadinha de Prova:** O tipo `time_t` contabiliza o tempo estritamente em segundos desde 1970, nunca em milissegundos. Além disso, o operador de módulo (`%`) gera erro de compilação imediato se for utilizado com tipos de ponto flutuante (`float` ou `double`).
-> **Conceito Chave:** No GLUT, teclas direcionais do teclado não disparam callbacks registrados com `glutKeyboardFunc`, exigindo obrigatoriamente `glutSpecialFunc`. No pipeline OpenGL, cada troca de estado possui custo computacional na GPU, devendo-se agrupar elementos de mesma cor e textura.
+> **Pegadinha de Prova:** O tipo `time_t` guarda o tempo sempre em segundos desde 1970, nunca em milissegundos. Além disso, o operador de resto (`%`) dá erro de compilação se for usado com `float` ou `double`.
+> **Conceito Chave:** Na GLUT, as setas do teclado não funcionam com `glutKeyboardFunc`: você precisa usar `glutSpecialFunc`. No OpenGL, ficar trocando de estado o tempo todo pesa na GPU, então o ideal é agrupar os desenhos que usam a mesma cor ou textura.
