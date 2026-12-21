@@ -8,7 +8,7 @@ Registro de estudos do 4º semestre de Ciência da Computação.
 Ponteiros, alocação dinâmica de memória, controle de fluxo e manipulação de arquivos em C.
 
 ### Matemática Avançada
-Cálculo diferencial e integral, matrizes, transformações lineares e aplicações numéricas.
+Limites, continuidade, assíntotas, derivadas, integrais e suas aplicações.
 
 ### Análise de Dados
 Coleta, tratamento estatístico, sumarização e visualização de conjuntos de dados.
